@@ -34,9 +34,39 @@ const { title, description = 'Akashic Labs — a lab, a fleet, and its field not
     * { box-sizing: border-box; }
     html { scroll-behavior: smooth; }
     body {
-      margin: 0; background: var(--paper); color: var(--ink);
+      margin: 0; color: var(--ink);
+      /* the console's four-corner glow language, graduated to the public plane */
+      background:
+        radial-gradient(1100px 700px at 8% -8%, rgba(224,145,92,0.05), transparent 60%),
+        radial-gradient(1000px 720px at 92% 6%, rgba(122,162,247,0.06), transparent 60%),
+        radial-gradient(1200px 800px at 60% 108%, rgba(74,222,128,0.045), transparent 62%),
+        radial-gradient(900px 900px at 28% 92%, rgba(157,124,247,0.05), transparent 60%),
+        var(--paper);
       font-family: var(--sans); line-height: 1.65;
       -webkit-font-smoothing: antialiased;
+    }
+    :focus-visible { outline: 2px solid var(--aurora-b); outline-offset: 3px; border-radius: 4px; }
+    .glass {
+      background: rgba(18, 20, 28, 0.55);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 12px;
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      box-shadow: 0 8px 30px rgba(0, 0, 0, 0.35);
+      transition: transform 0.25s cubic-bezier(0.2, 0.6, 0.2, 1), border-color 0.25s ease, box-shadow 0.25s ease;
+    }
+    @media (prefers-color-scheme: light) {
+      .glass { background: rgba(255, 255, 254, 0.6); border-color: rgba(0, 0, 0, 0.08); box-shadow: 0 8px 30px rgba(0,0,0,0.08); }
+    }
+    a.card-link { text-decoration: none; display: block; }
+    .glass:hover {
+      transform: translateY(-3px);
+      border-color: rgba(74, 222, 128, 0.35);
+      box-shadow: 0 14px 40px rgba(0, 0, 0, 0.45), 0 0 24px rgba(74, 222, 128, 0.07);
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      .glass, .glass:hover { transition: none; transform: none; }
     }
     main { max-width: var(--measure); margin: 0 auto; padding: 2rem 1.25rem 6rem; }
     h1, h2, h3 { font-family: var(--serif); line-height: 1.15; letter-spacing: -0.01em; }

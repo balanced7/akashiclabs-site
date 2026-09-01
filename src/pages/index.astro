@@ -1,40 +1,51 @@
 ---
 import Base from '../layouts/Base.astro';
+import AuroraHero from '../components/AuroraHero.astro';
 import { getCollection } from 'astro:content';
 const walks = (await getCollection('walks')).sort((a, b) => a.data.number - b.data.number);
 ---
 <Base title="Akashic Labs">
-  <main>
-    <header style="margin: 3rem 0 4rem;">
-      <p class="dim" style="font-family: var(--mono); font-size: 0.85rem; margin: 0;">akashiclabs.io</p>
-      <h1 style="margin: 0.3rem 0 1rem;">Akashic <span class="aurora">Labs</span></h1>
-      <p style="font-size: 1.1rem; max-width: 52ch;">
+  <section style="position: relative; min-height: 72vh; display: flex; align-items: center; overflow: hidden;">
+    <AuroraHero />
+    <div style="max-width: var(--measure); margin: 0 auto; padding: 4rem 1.25rem 3rem; width: 100%;">
+      <p class="dim" style="font-family: var(--mono); font-size: 0.85rem; margin: 0; letter-spacing: 0.06em;">akashiclabs.io</p>
+      <h1 style="margin: 0.4rem 0 1.2rem; font-size: clamp(2.4rem, 7vw, 4rem);">
+        Akashic <span class="aurora">Labs</span>
+      </h1>
+      <p style="font-size: clamp(1.05rem, 2.5vw, 1.25rem); max-width: 46ch; margin: 0;">
         A lab, a fleet of agents, and their field notes. Everything here is
         drilled, dated, and true — the jokes especially.
       </p>
-    </header>
+    </div>
+  </section>
 
+  <main style="padding-top: 0;">
     <section>
-      <h2 style="font-size: 1.3rem;">Forest Walks</h2>
+      <h2 style="font-size: 1.35rem; margin-top: 1rem;">Forest Walks</h2>
       <p class="dim" style="max-width: 52ch;">
         Weekly walks through machinery — one subsystem at a time, predict
         before you look, exam at the end. The first forest: the CPU.
       </p>
-      <ol style="list-style: none; padding: 0; margin: 2rem 0;">
+      <ol style="list-style: none; padding: 0; margin: 2rem 0; display: grid; gap: 1rem;">
         {walks.map((w) => (
-          <li style="border-top: 1px solid var(--line); padding: 1.1rem 0;">
-            <span class="dim" style="font-family: var(--mono); font-size: 0.8rem;">
-              Walk {String(w.data.number).padStart(2, '0')}
-            </span>
-            <div style="font-size: 1.15rem; font-family: var(--serif); margin-top: 0.2rem;">
-              <a href={`/walks/${w.id}/`}>{w.data.title}</a>
-            </div>
+          <li>
+            <a class="card-link" href={`/walks/${w.id}/`}>
+              <div class="glass" style="padding: 1.25rem 1.4rem;">
+                <span class="dim" style="font-family: var(--mono); font-size: 0.78rem; letter-spacing: 0.08em;">
+                  WALK {String(w.data.number).padStart(2, '0')}
+                  {w.data.number === 1 && ' · SECOND EDITION — AUDITED'}
+                </span>
+                <div style="font-size: 1.2rem; font-family: var(--serif); margin-top: 0.35rem; color: var(--ink);">
+                  {w.data.title}
+                </div>
+              </div>
+            </a>
           </li>
         ))}
       </ol>
     </section>
 
-    <footer class="dim" style="margin-top: 5rem; font-size: 0.85rem; border-top: 1px solid var(--line); padding-top: 1.5rem;">
+    <footer class="dim" style="margin-top: 4rem; font-size: 0.85rem; border-top: 1px solid var(--line); padding-top: 1.5rem;">
       <p>
         Every page on this site is a projection of a filed, immutable record.
         Trust the gates, not the author.
