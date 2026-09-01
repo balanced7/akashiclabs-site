@@ -38,6 +38,10 @@ for (const walk of PUBLIC_WALKS) {
     .replace(/<!--[\s\S]*?-->\s*/m, '')
     .replace(/Lecture/g, 'Walk')
     .replace(/lecture/g, 'walk')
+    // REDACTION (scrub policy): no local machine paths on the public plane.
+    // Ref [75] cites an internal benchmark by its memory-file path; the public
+    // form names the artifact, not the filesystem. Proper fix rides the next mint.
+    .replace(/C:\\Users\\[^\s)]+/g, 'internal lab record (methodology note pending)')
     .trim();
 
   // Extract the atom id from the header for provenance display on-site.
