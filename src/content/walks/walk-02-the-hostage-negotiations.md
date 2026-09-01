@@ -2,15 +2,15 @@
 title: "The Hostage Negotiations"
 number: 2
 series: "Forest Walks"
-date: "2026-08-31"
-atom: "art_20260831_cpu-core-architecture-lecture-02_19a78e"
-sourceFile: "20260831_cpu-core-architecture-lecture-02_19a78e.md"
+date: "2026-09-01"
+atom: "art_20260901_cpu-core-architecture-walk-02_a53ccb"
+sourceFile: "20260901_cpu-core-architecture-walk-02_a53ccb.md"
 ---
 # cpu-core-architecture-walk-02
 
 # The Hostage Negotiations
 
-*The Unofficial College — Walk 02. Delivered in-session 2026-08-29, on Daniil's five questions about the L1 limit ("what is the constraint of this limit? what would it take to break it? how did growth look like before it? What is the cost of making it bigger? what is the proper proportion for cache to execution to throughput to latency to workload type"), plus his asks on one-cycle perceptrons and whether random workloads like video compression pay a prediction penalty. Preserved verbatim. His five questions are, structurally, a computer-architecture sizing study: constraint → sensitivity → history → cost → balance.*
+*Forest Walks · Walk 02. This walk answers five natural questions about the L1 cache limit — what constrains it, what it would take to break it, how caches grew before the freeze, what making it bigger costs, and what "the right proportion" even means — plus two follow-ons: how a one-cycle perceptron works, and whether random-looking workloads like video compression pay a prediction penalty. Five questions that happen to be the exact skeleton of a computer-architecture sizing study: constraint → sensitivity → history → cost → balance. Predict before you look; exam at the end.*
 
 ## The L1 hostage, interrogated
 
@@ -54,7 +54,7 @@ Even the 5GHz isn't real. Boost is a control loop reading thermal and current se
 
 > Why can no branch predictor ever beat entropy decoding — and what are the two lawful escape hatches?
 
-*Daniil's answer, dated:*
+*Your answer, dated:*
 
 ## Descents ledger
 

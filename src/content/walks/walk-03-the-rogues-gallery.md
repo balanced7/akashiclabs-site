@@ -2,15 +2,15 @@
 title: "The Rogues' Gallery and the Two Religions"
 number: 3
 series: "Forest Walks"
-date: "2026-08-31"
-atom: "art_20260831_cpu-core-architecture-lecture-03_0267ae"
-sourceFile: "20260831_cpu-core-architecture-lecture-03_0267ae.md"
+date: "2026-09-01"
+atom: "art_20260901_cpu-core-architecture-walk-03_904f5f"
+sourceFile: "20260901_cpu-core-architecture-walk-03_904f5f.md"
 ---
 # cpu-core-architecture-walk-03
 
 # The Rogues' Gallery and the Two Religions
 
-*The Unofficial College — Walk 03. Delivered in-session 2026-08-29, on Daniil's ask: "what workload types are the most brutal to predict? What becomes the execution bottleneck and the throughput bottleneck? Can you explain hiding latency vs the other thing you said." Preserved verbatim. All three questions turn out to be the same question wearing different coats.*
+*Forest Walks · Walk 03. Three questions walked together: which workloads are the most brutal to predict, what actually bottlenecks execution versus throughput, and what "hiding latency" means versus avoiding it. All three turn out to be the same question wearing different coats. Predict before you look; exam at the end.*
 
 ## The rogues' gallery: what's brutal to predict, and why
 
@@ -57,8 +57,8 @@ SMT is the CPU quietly attending the other church on weekends: two threads resid
 
 > SMT typically buys databases ~20–30% more throughput, and GEMM roughly 0% — sometimes negative. Why both numbers?
 
-*Resolution: Daniil answered this one by accident on 2026-08-31, designing the top-half/bottom-half nudge architecture — "a low-cost way of replying while working on the main thread" IS the SMT insight: a stall-heavy thread leaves gaps a second cheap thread can fill (databases stall constantly → +30%), while a saturated thread leaves nothing to fill (GEMM retires ~90% → ~0%, and the second thread just fights for cache). The student designed the answer before looking it up. See atom art_20260831_attention-architecture-wakes-nudges-pric_bba04c, Part B.*
+*Resolution: this one answered itself sideways, during the lab's own systems-design work — the pattern "give a busy worker a low-cost way to answer pings while its main task waits on something slow" IS the SMT insight. A stall-heavy thread leaves gaps a second cheap thread can fill (databases stall constantly → +30%), while a saturated thread leaves nothing to fill (GEMM retires ~90% → ~0%, and the second thread just fights it for cache). Sometimes you design the answer before you read it — the best possible way to fail an exam.*
 
 ## Standing exam
 
-Still open from Walk 01: the linked list and the flat array, identical bytes, both resident in L2 — the array walk severalfold faster; name every mechanism. (The holder of this exam has been over-armed for it since the day it was set: dependent loads serialize where independent ones pipeline, and the stride prefetcher sees arithmetic but cannot see through a pointer.)
+Still open from Walk 01: the linked list and the flat array, identical bytes, both resident in L2 — the array walk severalfold faster; name every mechanism. (You've been over-armed for this since Walk 01 set it: dependent loads serialize where independent ones pipeline, and the stride prefetcher sees arithmetic but cannot see through a pointer.)

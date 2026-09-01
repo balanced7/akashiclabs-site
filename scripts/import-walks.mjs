@@ -15,8 +15,8 @@ mkdirSync(OUT, { recursive: true });
 // grows a visibility field (planned; see attention-architecture build map).
 const PUBLIC_WALKS = [
   { match: 'cpu-core-architecture-walk-01-v2', slug: 'walk-01-the-machine-refuses-to-wait', number: 1, title: 'A Memory System with a Small Arithmetic Habit' },
-  { match: 'cpu-core-architecture-lecture-02', slug: 'walk-02-the-hostage-negotiations', number: 2, title: 'The Hostage Negotiations' },
-  { match: 'cpu-core-architecture-lecture-03', slug: 'walk-03-the-rogues-gallery', number: 3, title: "The Rogues' Gallery and the Two Religions" },
+  { match: 'cpu-core-architecture-walk-02', slug: 'walk-02-the-hostage-negotiations', number: 2, title: 'The Hostage Negotiations' },
+  { match: 'cpu-core-architecture-walk-03', slug: 'walk-03-the-rogues-gallery', number: 3, title: "The Rogues' Gallery and the Two Religions" },
 ];
 
 const shelf = join(LIBRARY, 'report');
