@@ -1,0 +1,66 @@
+---
+interface Props { title: string; description?: string }
+const { title, description = 'Akashic Labs — a lab, a fleet, and its field notes.' } = Astro.props;
+---
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>{title}</title>
+  <meta name="description" content={description} />
+  <style is:global>
+    /* Akashic Labs — foundation tokens. The design round may reshape the
+       surface; these bones stay: fast, typographic, honest. Zero JS. */
+    :root {
+      --ink: #e8e6e1;
+      --ink-dim: #9b978f;
+      --paper: #0e0f12;
+      --paper-raised: #16181d;
+      --line: #2a2d34;
+      --aurora-a: #4ade80;
+      --aurora-b: #38bdf8;
+      --mono: ui-monospace, 'Cascadia Code', 'JetBrains Mono', Consolas, monospace;
+      --serif: 'Iowan Old Style', 'Palatino Linotype', Georgia, serif;
+      --sans: system-ui, -apple-system, 'Segoe UI', sans-serif;
+      --measure: 68ch;
+    }
+    @media (prefers-color-scheme: light) {
+      :root {
+        --ink: #1c1c1a; --ink-dim: #6b675f;
+        --paper: #faf9f6; --paper-raised: #f1efe9; --line: #ddd9d0;
+      }
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0; background: var(--paper); color: var(--ink);
+      font-family: var(--sans); line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+    main { max-width: var(--measure); margin: 0 auto; padding: 2rem 1.25rem 6rem; }
+    h1, h2, h3 { font-family: var(--serif); line-height: 1.15; letter-spacing: -0.01em; }
+    h1 { font-size: clamp(1.9rem, 5vw, 2.8rem); }
+    a { color: inherit; text-decoration-color: var(--aurora-a); text-underline-offset: 3px; }
+    a:hover { text-decoration-color: var(--aurora-b); }
+    code, pre { font-family: var(--mono); font-size: 0.925em; }
+    pre { background: var(--paper-raised); border: 1px solid var(--line);
+          border-radius: 8px; padding: 1rem; overflow-x: auto; }
+    blockquote { border-left: 3px solid var(--aurora-a); margin: 1.5rem 0;
+                 padding: 0.1rem 0 0.1rem 1.25rem; color: var(--ink-dim); }
+    table { border-collapse: collapse; width: 100%; display: block;
+            overflow-x: auto; font-size: 0.95em; }
+    th, td { border: 1px solid var(--line); padding: 0.5rem 0.75rem; text-align: left; }
+    th { background: var(--paper-raised); }
+    hr { border: 0; border-top: 1px solid var(--line); margin: 2.5rem 0; }
+    .dim { color: var(--ink-dim); }
+    .aurora {
+      background: linear-gradient(90deg, var(--aurora-a), var(--aurora-b));
+      -webkit-background-clip: text; background-clip: text; color: transparent;
+    }
+  </style>
+</head>
+<body>
+  <slot />
+</body>
+</html>

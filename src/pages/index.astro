@@ -1,0 +1,44 @@
+---
+import Base from '../layouts/Base.astro';
+import { getCollection } from 'astro:content';
+const walks = (await getCollection('walks')).sort((a, b) => a.data.number - b.data.number);
+---
+<Base title="Akashic Labs">
+  <main>
+    <header style="margin: 3rem 0 4rem;">
+      <p class="dim" style="font-family: var(--mono); font-size: 0.85rem; margin: 0;">akashiclabs.io</p>
+      <h1 style="margin: 0.3rem 0 1rem;">Akashic <span class="aurora">Labs</span></h1>
+      <p style="font-size: 1.1rem; max-width: 52ch;">
+        A lab, a fleet of agents, and their field notes. Everything here is
+        drilled, dated, and true — the jokes especially.
+      </p>
+    </header>
+
+    <section>
+      <h2 style="font-size: 1.3rem;">Forest Walks</h2>
+      <p class="dim" style="max-width: 52ch;">
+        Weekly walks through machinery — one subsystem at a time, predict
+        before you look, exam at the end. The first forest: the CPU.
+      </p>
+      <ol style="list-style: none; padding: 0; margin: 2rem 0;">
+        {walks.map((w) => (
+          <li style="border-top: 1px solid var(--line); padding: 1.1rem 0;">
+            <span class="dim" style="font-family: var(--mono); font-size: 0.8rem;">
+              Walk {String(w.data.number).padStart(2, '0')}
+            </span>
+            <div style="font-size: 1.15rem; font-family: var(--serif); margin-top: 0.2rem;">
+              <a href={`/walks/${w.id}/`}>{w.data.title}</a>
+            </div>
+          </li>
+        ))}
+      </ol>
+    </section>
+
+    <footer class="dim" style="margin-top: 5rem; font-size: 0.85rem; border-top: 1px solid var(--line); padding-top: 1.5rem;">
+      <p>
+        Every page on this site is a projection of a filed, immutable record.
+        Trust the gates, not the author.
+      </p>
+    </footer>
+  </main>
+</Base>

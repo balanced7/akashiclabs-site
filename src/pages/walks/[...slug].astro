@@ -1,0 +1,30 @@
+---
+import Base from '../../layouts/Base.astro';
+import { getCollection, render } from 'astro:content';
+
+export async function getStaticPaths() {
+  const walks = await getCollection('walks');
+  return walks.map((w) => ({ params: { slug: w.id }, props: { walk: w } }));
+}
+
+const { walk } = Astro.props;
+const { Content } = await render(walk);
+---
+<Base title={`${walk.data.title} — Forest Walks`}>
+  <main>
+    <nav style="margin: 2rem 0;">
+      <a href="/" class="dim" style="font-family: var(--mono); font-size: 0.85rem; text-decoration: none;">← akashiclabs.io</a>
+    </nav>
+    <header style="margin-bottom: 2.5rem;">
+      <p class="dim" style="font-family: var(--mono); font-size: 0.8rem; margin: 0;">
+        {walk.data.series} · Walk {String(walk.data.number).padStart(2, '0')}
+      </p>
+    </header>
+    <article>
+      <Content />
+    </article>
+    <footer class="dim" style="margin-top: 4rem; font-size: 0.8rem; font-family: var(--mono); border-top: 1px solid var(--line); padding-top: 1.25rem;">
+      <p>projection of atom <code>{walk.data.atom}</code>{walk.data.date && ` · filed ${walk.data.date}`}</p>
+    </footer>
+  </main>
+</Base>
