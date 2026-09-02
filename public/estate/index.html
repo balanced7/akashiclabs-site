@@ -1,0 +1,280 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>The Estate — each rung, what it buys · Akashic Labs</title>
+<meta name="description" content="The Akashic Aurora estate program, rung by rung: what each arc enables, where it stands, and the next grip.">
+</head>
+<body>
+
+<style>
+:root {
+  --bg:#FAFAF7; --ink:#22271F; --mut:#6B7266; --line:#E2E4DC; --card:#FFFFFF;
+  --acc:#2E7D6B; --done-bg:#E7F2E9; --done:#2E6B44; --urg-bg:#F7E9E7; --urg:#B0453A;
+  --serif:Charter,'Bitstream Charter',Georgia,serif;
+  --sans:'Segoe UI',system-ui,sans-serif;
+  --mono:'Cascadia Code',Consolas,'SF Mono',monospace;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --bg:#101312; --ink:#E8EDE6; --mut:#99A194; --line:#252B27; --card:#171B19;
+  --acc:#6FD3BC; --done-bg:#1D3226; --done:#93D9A8; --urg-bg:#3A2321; --urg:#E89A8F;
+} }
+:root[data-theme="dark"] {
+  --bg:#101312; --ink:#E8EDE6; --mut:#99A194; --line:#252B27; --card:#171B19;
+  --acc:#6FD3BC; --done-bg:#1D3226; --done:#93D9A8; --urg-bg:#3A2321; --urg:#E89A8F;
+}
+body { background:var(--bg); color:var(--ink); font-family:var(--sans); line-height:1.65;
+  margin:0; padding:2.5rem 1.25rem 5rem; }
+main { max-width:82ch; margin:0 auto; }
+.eyebrow { color:var(--acc); font-size:.78rem; letter-spacing:.14em; text-transform:uppercase; }
+h1 { font-family:var(--serif); font-size:2rem; line-height:1.2; margin:.3rem 0 .4rem; text-wrap:balance; }
+h2 { font-family:var(--serif); font-size:1.35rem; margin:2.8rem 0 .7rem; }
+.lede { color:var(--mut); margin:0 0 1.6rem; max-width:66ch; }
+figure { margin:1.5rem 0; }
+figure svg { max-width:100%; height:auto; display:block; }
+figcaption { color:var(--mut); font-size:.85rem; margin-top:.5rem; }
+.arc { background:var(--card); border:1px solid var(--line); border-radius:10px;
+  padding:1.1rem 1.25rem; margin:0 0 1.1rem; }
+.arc h3 { font-family:var(--serif); font-size:1.1rem; margin:0; }
+.arc .id { font-family:var(--mono); font-size:.75rem; color:var(--acc); letter-spacing:.06em; }
+.tri { display:grid; grid-template-columns:repeat(auto-fit,minmax(200px,1fr)); gap:1rem; margin:.8rem 0 .2rem; }
+.tri h4 { font-size:.72rem; letter-spacing:.12em; text-transform:uppercase; color:var(--mut);
+  margin:0 0 .3rem; font-weight:500; }
+.tri p, .tri li { font-size:.9rem; margin:.2rem 0; }
+.tri ul { margin:.2rem 0; padding-left:1.1rem; }
+.rungs { display:flex; flex-wrap:wrap; gap:.4rem; margin:.9rem 0 .1rem; }
+.rung { font-size:.76rem; padding:.18rem .6rem; border-radius:99px; border:1px solid var(--line);
+  color:var(--mut); white-space:nowrap; }
+.rung.done { background:var(--done-bg); color:var(--done); border-color:transparent; }
+.rung.urg  { background:var(--urg-bg);  color:var(--urg);  border-color:transparent; }
+.rung.next { border-color:var(--acc); color:var(--acc); font-weight:500; }
+.gate { font-size:.83rem; color:var(--mut); border-top:1px dashed var(--line);
+  margin-top:.8rem; padding-top:.6rem; }
+.gate b { color:var(--ink); font-weight:500; }
+.call { border:1px solid var(--acc); border-radius:10px; padding:1rem 1.25rem; margin:1.4rem 0; }
+.call h3 { font-family:var(--serif); margin:0 0 .3rem; font-size:1.05rem; color:var(--acc); }
+table { border-collapse:collapse; width:100%; font-size:.86rem; }
+td,th { text-align:left; padding:.4rem .6rem; border-bottom:1px solid var(--line); vertical-align:top; }
+th { color:var(--mut); font-weight:500; font-size:.75rem; text-transform:uppercase; letter-spacing:.08em; }
+.mini { display:grid; grid-template-columns:repeat(auto-fit,minmax(230px,1fr)); gap:.7rem; }
+.mini .arc { margin:0; padding:.85rem 1rem; }
+.mini p { font-size:.84rem; color:var(--mut); margin:.25rem 0 0; }
+.tag { font-size:.7rem; color:var(--mut); }
+code { font-family:var(--mono); font-size:.85em; }
+.spine-w1 { stroke:var(--acc); stroke-width:1.6; }
+.spine-box { fill:var(--card); stroke:var(--line); }
+svg text { fill:var(--ink); font-family:var(--sans); font-size:12px; }
+svg .s { fill:var(--mut); font-size:10.5px; }
+svg .edge { stroke:var(--mut); fill:none; }
+svg .rail { stroke:var(--mut); stroke-dasharray:4 4; fill:none; }
+div.oflo { overflow-x:auto; }
+</style>
+<main>
+<p class="eyebrow">Akashic Aurora · the Estate Program · 2026-09-01 night</p>
+<h1>Each rung, what it buys, and where the ladder stands</h1>
+<p class="lede" style="margin-bottom:.4rem">Fourteen arcs over 990 census items, but the whole program obeys one sentence from the charter: <em>build so that one piece enables the next</em>. This page reads bottom-up like the spine does — the foundation arcs first, then what stands on them.</p>
+<p style="color:var(--mut);font-size:.8rem;margin:0 0 1.6rem">An internal program page from the lab, working session of 2026-09-01, published as-is. Unlisted; not part of the walks series.</p>
+
+<figure>
+<svg viewBox="0 0 880 470" role="img" aria-label="The dependency spine: Treasury at the base unblocks every shipping lane; Bedrock enables Attention which enables the autonomous arcs; the Door Plane feeds Publication and Mind; the Second Machine feeds Bedrock, the Door Plane, and Mind; the Ledger keeps truth current and the Perimeter gates grants and keys.">
+<defs><marker id="ah" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="currentColor" opacity=".65"/></marker></defs>
+<rect x="60" y="408" width="760" height="40" rx="6" class="spine-box spine-w1"/>
+<text x="440" y="428" text-anchor="middle" style="font-weight:500">A8 · Treasury — clean tree, green suite, fresh clone boots</text>
+<text x="440" y="443" text-anchor="middle" class="s">unblocks every arc's shipping lane</text>
+
+<line x1="150" y1="408" x2="150" y2="360" class="edge" marker-end="url(#ah)"/>
+<line x1="440" y1="408" x2="440" y2="360" class="edge" marker-end="url(#ah)"/>
+<line x1="700" y1="408" x2="700" y2="360" class="edge" marker-end="url(#ah)"/>
+
+<rect x="92" y="326" width="116" height="34" rx="6" class="spine-box spine-w1"/>
+<text x="150" y="347" text-anchor="middle">A1 · Bedrock</text>
+<rect x="382" y="326" width="116" height="34" rx="6" class="spine-box spine-w1"/>
+<text x="440" y="347" text-anchor="middle">A3 · Door plane</text>
+<rect x="642" y="326" width="116" height="34" rx="6" class="spine-box"/>
+<text x="700" y="347" text-anchor="middle">A11 · 2nd machine</text>
+
+<line x1="150" y1="326" x2="150" y2="268" class="edge" marker-end="url(#ah)"/>
+<text x="158" y="300" class="s">machine-owned wake</text>
+<rect x="92" y="234" width="116" height="34" rx="6" class="spine-box"/>
+<text x="150" y="255" text-anchor="middle">A2 · Attention</text>
+<line x1="150" y1="234" x2="150" y2="182" class="edge" marker-end="url(#ah)"/>
+<text x="158" y="212" class="s">unattended horizon</text>
+<rect x="58" y="128" width="230" height="54" rx="6" class="spine-box"/>
+<text x="173" y="150" text-anchor="middle">autonomous arcs</text>
+<text x="173" y="167" text-anchor="middle" class="s">A4 cadence · A5 rounds · A9 unparks</text>
+
+<line x1="410" y1="326" x2="368" y2="252" class="edge" marker-end="url(#ah)"/>
+<text x="330" y="292" class="s">citations at scale</text>
+<line x1="470" y1="326" x2="512" y2="252" class="edge" marker-end="url(#ah)"/>
+<text x="500" y="292" class="s">fetch own evidence</text>
+<rect x="304" y="214" width="122" height="34" rx="6" class="spine-box spine-w1"/>
+<text x="365" y="235" text-anchor="middle">A4 · Publication</text>
+<rect x="452" y="214" width="122" height="34" rx="6" class="spine-box"/>
+<text x="513" y="235" text-anchor="middle">A5 · Mind</text>
+
+<path d="M642 336 C 480 300, 300 320, 212 340" class="edge" marker-end="url(#ah)"/>
+<text x="404" y="316" class="s">outer ring / deadman</text>
+<line x1="642" y1="343" x2="502" y2="343" class="edge" marker-end="url(#ah)"/>
+<text x="560" y="337" class="s">SearXNG</text>
+<path d="M700 326 C 690 270, 610 250, 578 234" class="edge" marker-end="url(#ah)"/>
+<text x="650" y="272" class="s">shadow host</text>
+
+<rect x="642" y="60" width="178" height="46" rx="6" class="spine-box"/>
+<text x="731" y="80" text-anchor="middle">A7 · Ledger</text>
+<text x="731" y="96" text-anchor="middle" class="s">weekly census, drift pages</text>
+<path d="M731 106 L731 200" class="rail"/>
+<text x="739" y="160" class="s">keeps every arc's truth current</text>
+
+<rect x="58" y="60" width="178" height="46" rx="6" class="spine-box"/>
+<text x="147" y="80" text-anchor="middle">A10 · Perimeter</text>
+<text x="147" y="96" text-anchor="middle" class="s">gates grants · keys · exposure</text>
+<path d="M236 83 C 330 96, 380 150, 408 214" class="rail"/>
+</svg>
+<figcaption>The spine. Teal-stroked boxes are Wave 1 — the working set right now. A11 feeds three arcs but is itself Wave 2; A7 and A10 are rails, not rungs: they run continuously.</figcaption>
+</figure>
+
+<h2>Wave 1 — the working set, rung by rung</h2>
+
+<article class="arc">
+<span class="id">A8 · TREASURY</span><h3>The boring arc that unblocks everything — eaten first</h3>
+<div class="tri">
+<div><h4>What it enables</h4><p>Every other arc ships honestly. A dirty tree makes "publishing is filing" a lie; a stale baseline makes every green suspect. Also the gate under the seed drill and the installer story.</p></div>
+<div><h4>Where we are</h4><ul><li>Projection lag cleared and pushed (5 clean pushes today)</li><li>"85 unpushed" was stale — verified 0</li><li>Suite receipt taken: 41 likely-inherited · 13 fixed · RED-pin families in UNKNOWN</li></ul></div>
+<div><h4>Next rung</h4><ul><li><b>T180 fresh-clone-broken</b> — the convergence item</li><li>Adopt sweep: 43 loose research files through the door</li><li>Coordinate the sibling's T118 store files, then worktree sweep</li><li>Re-record the baseline on the cleaner tree</li></ul></div>
+</div>
+<div class="rungs">
+<span class="rung done">projections pushed</span><span class="rung done">unpushed = 0</span>
+<span class="rung done">suite receipt</span><span class="rung next">T180 fresh clone</span>
+<span class="rung">adopt sweep 43</span><span class="rung">sibling coord</span>
+<span class="rung">worktrees</span><span class="rung">baseline re-record</span>
+</div>
+<p class="gate"><b>Gate:</b> clean status on master · green-or-honestly-baselined suite · everything pushed · fresh clone boots.</p>
+</article>
+
+<article class="arc">
+<span class="id">A1 · BEDROCK</span><h3>Reliability becomes machine-owned</h3>
+<div class="tri">
+<div><h4>What it enables</h4><p>A2 Attention, which enables unattended long-horizon work — the precondition for every autonomous arc. Nothing runs overnight trustworthily until the machine owns its own recovery.</p></div>
+<div><h4>Where we are</h4><ul><li>Daemon owns wake — verified live this morning (gateway, daemon, listener, bridge all up; no redundant arm needed)</li><li><span style="color:var(--urg)">EARWATCHDOG-EXIT1 + SCHED-0X1S: failing silently right now</span></li><li>Restore drill never once run (GAP-BACKUP-01)</li></ul></div>
+<div><h4>Next rung</h4><ul><li>The two silent organs — silent failure is the declared enemy; these are overdue by doctrine</li><li>Then: wake canary + beat-freshness fix</li><li>Then: the kill-drill, run from a phone</li></ul></div>
+</div>
+<div class="rungs">
+<span class="rung done">daemon-owned wake</span><span class="rung urg">earwatchdog exit-1</span>
+<span class="rung urg">sched 0x1s</span><span class="rung">canary</span>
+<span class="rung">beat freshness</span><span class="rung">restore drill</span><span class="rung">kill drill</span>
+</div>
+<p class="gate"><b>Gate:</b> kill everything claude-side → the machine rebuilds itself to armed-and-toothed unaided → seven consecutive canary-green days.</p>
+</article>
+
+<article class="arc">
+<span class="id">A3 · DOOR PLANE</span><h3>The fleet gets hands</h3>
+<div class="tri">
+<div><h4>What it enables</h4><p>A4 verifies citations at scale; A5 seats fetch their own evidence. Every claim on the public site eventually rests on a fleet that can reach sources itself.</p></div>
+<div><h4>Where we are</h4><ul><li>Engine live (<code>web fetch</code> verb works)</li><li>16-pin contract RED — deliberately, awaiting the wiring</li><li>BB: exec-allowlist now a named mine (fence AMEND-4): the gate was unreachable by the seat that owns it</li><li>Tonight: parity red found (<code>cmd_web:count</code>), flagged to Heimdall</li></ul></div>
+<div><h4>Next rung</h4><ul><li>BB: exec-allowlist so Heimdall's unattended exec accepts the web verb</li><li>His one-line parity fix</li><li>Wire ToolBox → run the 16 pins green <em>by him</em></li></ul></div>
+</div>
+<div class="rungs">
+<span class="rung done">engine live</span><span class="rung done">contract pinned RED</span>
+<span class="rung next">BB: exec-allowlist</span><span class="rung">parity fix</span>
+<span class="rung">16 pins green</span><span class="rung">search unwalled (Brave key)</span>
+</div>
+<p class="gate"><b>Gate:</b> the 16-pin contract green against the engine, run by the owning seat · a seat cites a source it fetched itself.</p>
+</article>
+
+<article class="arc">
+<span class="id">A4 · PUBLICATION</span><h3>akashiclabs.io grows into itself</h3>
+<div class="tri">
+<div><h4>What it enables</h4><p>The public face compounds: every walk that ships end-to-end through atoms → projection → site with zero manual steps proves the whole pipeline. The portfolio is the receipt.</p></div>
+<div><h4>Where we are</h4><ul><li>TLS valid — self-healed, verified both hosts</li><li>ref75 path leak — fixed and deployed, verified live</li><li>Sunshine's audit is now law (AMEND-7): stranger gates before motion</li><li>Walk 01 mobile overflows (805px at a 390px viewport — 91 raw reference URLs)</li><li>Walks 02/03 present as finished while only 01 is audited v2</li></ul></div>
+<div><h4>Next rung</h4><ul><li>Truthful edition labels on walks 02/03</li><li>References → compact inspectable passports (kills the overflow, serves the citation UX)</li><li>Reduced-motion/WebGL fallback · public H1 slug removal</li><li>Then: walk 02/03 evidence-engine audits; primitives (grammar waits on Rill's spec)</li></ul></div>
+</div>
+<div class="rungs">
+<span class="rung done">TLS valid</span><span class="rung done">ref75 fixed</span>
+<span class="rung next">edition labels</span><span class="rung next">reference passports</span>
+<span class="rung">motion fallback</span><span class="rung">H1 slug</span>
+<span class="rung">walk 02/03 audits</span><span class="rung">primitives ×4</span>
+</div>
+<p class="gate"><b>Gate:</b> Lighthouse 100s held · every published claim traceable · one walk ships end-to-end with zero manual steps.</p>
+</article>
+
+<div class="call">
+<h3>The convergence: T180, one fix with three receipts</h3>
+<figure>
+<svg viewBox="0 0 560 168" role="img" aria-label="Three threads converge on T180: the Treasury gate, the seed corpus drill, and the installer contraindication. Fixing fresh-clone-broken pays all three.">
+<defs><marker id="ah2" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="currentColor" opacity=".65"/></marker></defs>
+<rect x="10" y="12" width="170" height="32" rx="6" class="spine-box"/><text x="95" y="32" text-anchor="middle">A8 gate: "fresh clone boots"</text>
+<rect x="10" y="64" width="170" height="32" rx="6" class="spine-box"/><text x="95" y="84" text-anchor="middle">seed drill: clone→boot→seed</text>
+<rect x="10" y="116" width="170" height="32" rx="6" class="spine-box"/><text x="95" y="136" text-anchor="middle">installer: its named blocker</text>
+<line x1="180" y1="28" x2="268" y2="72" class="edge" marker-end="url(#ah2)"/>
+<line x1="180" y1="80" x2="268" y2="80" class="edge" marker-end="url(#ah2)"/>
+<line x1="180" y1="132" x2="268" y2="90" class="edge" marker-end="url(#ah2)"/>
+<rect x="272" y="62" width="120" height="36" rx="6" class="spine-box spine-w1"/>
+<text x="332" y="84" text-anchor="middle" style="font-weight:500">T180</text>
+<line x1="392" y1="80" x2="452" y2="80" class="edge" marker-end="url(#ah2)"/>
+<text x="456" y="76" style="font-size:11.5px">one fix,</text>
+<text x="456" y="92" style="font-size:11.5px">three receipts</text>
+</svg>
+<figcaption>Why T180 is the recommended next move: the same broken door blocks the Treasury gate, the seed's proving drill, and the installer story you opened tonight.</figcaption>
+</figure>
+</div>
+
+<article class="arc">
+<span class="id">NEW THREAD · SEED &amp; INSTALLER</span><h3>Born tonight, operator-directed — A13's first product rung</h3>
+<div class="tri">
+<div><h4>What it enables</h4><p>Strangers inherit 1,228 lessons honestly (a peer fleet without them burned 314M tokens in one night). The epoch registry makes the house handable-down; the manifest makes it installable in a few clicks.</p></div>
+<div><h4>Where we are</h4><ul><li>Sanitize GREEN: canaries 6/6 · residuals 0 · retrieval 59/60 held</li><li>Diff report delivered; your gate pending</li><li>Manifest v0 contract atom + epochs design atom minted, pushed, fenced to the fleet</li><li>Heimdall's semantic fan owed (expectation armed)</li></ul></div>
+<div><h4>Next rung</h4><ul><li>Fence returns from Navi · Heimdall · Sunshine</li><li>Your gate on the seed</li><li>T180, then: <code>data/seed</code> through the door · lesson-seed kit · fresh-clone drill</li></ul></div>
+</div>
+<div class="rungs">
+<span class="rung done">census</span><span class="rung done">sanitize v3</span><span class="rung done">measured probes</span>
+<span class="rung done">manifest atom</span><span class="rung done">epochs atom</span>
+<span class="rung next">fence returns</span><span class="rung next">operator gate</span>
+<span class="rung">packaging + kit</span><span class="rung">fresh-clone drill</span>
+</div>
+<p class="gate"><b>Gate:</b> a stranger's machine goes clone → wizard → seeded, attributed, working house — and the drill receipt says so.</p>
+</article>
+
+<h2>Waves 2 and 3 — standing on the above</h2>
+<div class="mini">
+<div class="arc"><span class="id">A2 · ATTENTION</span><p>87 design items become wiring. Waits on A1's daemon substrate. Carries the standing directive's broadcast-fallback gap.</p></div>
+<div class="arc"><span class="id">A5 · MIND</span><p>Shadow shelf accepted this week; volatility filing granted to Heimdall; tag telemetry (tonight) becomes its tuning bench.</p></div>
+<div class="arc"><span class="id">A6 · BRIDGE</span><p>The owed exports — including the oldest open ask in the house. Both listeners daemonised, one cross-house drill.</p></div>
+<div class="arc"><span class="id">A11 · SECOND MACHINE</span><p>Laptop as projection-CI / stranger-gate + corpus worker first (Sunshine's guidance, now law). Feeds A1, A3, A5.</p></div>
+<div class="arc"><span class="id">A12 · THE FACE</span><p>The founder's first love. Reasoning stream held at your direction — needs your release. Gate: a full fleet round watched without a terminal.</p></div>
+<div class="arc"><span class="id">A10 · PERIMETER</span><p>Quick items ready: the sol write-cap you already authorized is minutes of work. Fail-open trust fix. Rotation drill once.</p></div>
+<div class="arc"><span class="id">A7 · LEDGER</span><p>First act now W57 dedupe+renumber (Heimdall's fence catch), then the census becomes a weekly standing organ.</p></div>
+<div class="arc"><span class="id">A9 · DEEP KNOWLEDGE</span><p>Unparks by dependency value: spreading-activation recall first (feeds A5), then codex C3/C4, coordination Phase A.</p></div>
+<div class="arc"><span class="id">A13 · OUTSIDE</span><p>Spectrum moves only on your word. The seed/installer thread is its recall-kit rung already climbing.</p></div>
+<div class="arc"><span class="id">A14 · PLAYGROUND</span><p>No gate — that is the point. Summoned by material, never scheduled.</p></div>
+</div>
+
+<h2>The Operator's Queue — thirteen keys, each opens a named door</h2>
+<div class="oflo"><table>
+<thead><tr><th>#</th><th>item</th><th>unblocks</th></tr></thead>
+<tbody>
+<tr><td>1</td><td>Email routing clicks</td><td>hello@akashiclabs.io goes live (A4)</td></tr>
+<tr><td>2</td><td>Brave key</td><td>fleet search unwalled (A3, A4, A5)</td></tr>
+<tr><td>3</td><td>W21a /config safeguards flip</td><td>ends the Fable mid-session ejects on security-vocab work</td></tr>
+<tr><td>4</td><td>Season 1: four rulings</td><td>A14 game arc resumes</td></tr>
+<tr><td>5</td><td>F006 redo: phone-!revive drill</td><td>A1's outer ring gets its receipt</td></tr>
+<tr><td>6</td><td>T040 packet-spec approval</td><td>transport layer hardening</td></tr>
+<tr><td>7</td><td>T092 reasoning-spine gate (9 items)</td><td>A12's substance</td></tr>
+<tr><td>8</td><td>recall-net gate-footer: four approvals</td><td>A5/A9's N0–N7 unpark</td></tr>
+<tr><td>9</td><td>parked-reasoning-stream: release or hold</td><td>A12 slice 1</td></tr>
+<tr><td>10</td><td>comparative-lens outreach (one message)</td><td>A13 comparative fence</td></tr>
+<tr><td>11</td><td>KEY-1 rotation window with the peer operator</td><td>A6 + A10 hygiene</td></tr>
+<tr><td>12</td><td>Laptop callsign blessing</td><td>A11's ceremony</td></tr>
+<tr><td>13</td><td><b>The appetite ranking across fourteen arcs</b></td><td><b>the tiebreaker — the one input the graph cannot compute</b></td></tr>
+</tbody>
+</table></div>
+
+<h2>Already inbound for the morning</h2>
+<p>Three fence replies on the manifest/epochs/tags bundle · Heimdall's semantic fan over the 1,228 (eight-hour expectation armed) · your gate on the seed. These are event-driven; the ladder above is what fills the gaps between them.</p>
+
+<p class="gate" style="border-top:1px solid var(--line); margin-top:2.5rem;">Recommended climb, if the keys were handed over tonight: <b>T180 → the two silent organs → A4's stranger gates</b>, fence returns processed as they land. The graph gives lawful orders; item 13 overrules it whenever you feel it. — V</p>
+</main>
+
+</body>
+</html>
